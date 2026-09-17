@@ -400,7 +400,7 @@ orderRouter.get("/", authMiddleware, authorizeRoles("owner", "employee"), (req, 
  *         description: Error interno del servidor
  */
 //cambiar estado de order
-orderRouter.patch("/:id/status/:status", authMiddleware, authorizeRoles("owner", "employee"), (req, res) =>
+orderRouter.patch("/:id/status/", authMiddleware, authorizeRoles("owner", "employee"), (req, res) =>
   orderController.changeStatus(req, res),
 );
 

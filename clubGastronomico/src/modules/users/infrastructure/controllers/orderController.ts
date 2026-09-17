@@ -82,7 +82,7 @@ export class OrderController {
     try {
       const company_id = req.user.company_id as string;
       const order_id = req.params.id as string;
-      const status = req.params.status as OrderStatus;
+      const status = req.query.status as OrderStatus;
 
       const order = await this.changeStatusOrder.execute(order_id, status, company_id);
       res.status(200).json({ order });
