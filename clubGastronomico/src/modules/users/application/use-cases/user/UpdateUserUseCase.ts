@@ -6,7 +6,7 @@ import { UserNotExistError } from "@/modules/users/domain/exceptions/user/UserNo
 export class UpdateUserUseCase {
   constructor(private readonly userRepository: IUserRepository) {}
 
-  async execute(id: string, dto: IUpdateUserDTO): Promise<IUpdateUserResponseDTO> {
+  async execute(id: string, dto: Partial<IUpdateUserDTO>): Promise<IUpdateUserResponseDTO> {
     const user = await this.userRepository.findById(id);
     if (!user) {
       throw new UserNotExistError();
