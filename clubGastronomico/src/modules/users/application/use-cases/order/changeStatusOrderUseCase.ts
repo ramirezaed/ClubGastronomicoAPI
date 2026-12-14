@@ -24,7 +24,7 @@ export class changeStatusOrderUsecase {
     }
     //verifica que el estado que se ingresa exista
     if (!Object.values(OrderStatus).includes(status)) {
-      throw new orderValidationError(`Estado incorrecto`);
+      throw new orderValidationError(`Estado incorrectos`);
     }
     //genera el cambio de estado en la orden
     order.changeStatus(status);

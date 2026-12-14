@@ -16,7 +16,7 @@ export class topItemsUseCase {
     if (!company || !company.is_active) {
       throw new CompanyNotFoundError();
     }
-    if (company.subscription_plan.name !== "Free") {
+    if (company.subscription_plan.name !== "Premium") {
       throw new ValidationPlanReportsError("Esta funcion no esta disponible en tu plan");
     }
     //asigna fecha del dia

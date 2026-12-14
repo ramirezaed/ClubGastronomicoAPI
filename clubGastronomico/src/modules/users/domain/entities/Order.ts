@@ -81,10 +81,10 @@ export class Order {
     if (this.status === OrderStatus.PENDING && status === OrderStatus.COMPLETED) {
       throw new orderValidationError(`No se puede pasar de ${this.status} a ${status}`);
     }
-    //una orden con estado en progreso solo puede pasar a finalizado
-    if (this.status === OrderStatus.IN_PROGRESS && status === OrderStatus.PENDING) {
-      throw new orderValidationError(`No se puede pasar de ${this.status} a ${status}`);
-    }
+    // //una orden con estado en progreso solo puede pasar a finalizado
+    // if (this.status === OrderStatus.IN_PROGRESS && status === OrderStatus.PENDING) {
+    //   throw new orderValidationError(`No se puede pasar de ${this.status} a ${status}`);
+    // }
     //si ya esta finalizada no puede cambiar de estado
     if (this.status === OrderStatus.COMPLETED) {
       throw new orderValidationError(`La orden ya se encuentra finalizada`);

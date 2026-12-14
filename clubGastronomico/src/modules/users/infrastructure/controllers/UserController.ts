@@ -53,10 +53,7 @@ export class UserController {
   async update(req: Request, res: Response): Promise<void> {
     const id = req.user.id as string;
     const { name, lastname } = req.body as IUpdateUserDTO;
-    if (!name || !lastname) {
-      res.status(400).json({ message: "Todos los datos son necesarios" });
-      return;
-    }
+
     try {
       const userActualizado = await this.updateUser.execute(id, {
         name,
@@ -223,7 +220,6 @@ export class UserController {
       res.status(500).json({ message: "error interno del servidor" });
     }
   }
-
   async findUsers(req: Request, res: Response): Promise<void> {
     try {
       const { name, email } = req.body;
@@ -231,7 +227,6 @@ export class UserController {
       res.status(200).json(users);
       return;
     } catch (error) {
-      console.error(error);
       res.status(500).json({ message: "error interno del servidor" });
       return;
     }
