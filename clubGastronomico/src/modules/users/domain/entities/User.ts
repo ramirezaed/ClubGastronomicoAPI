@@ -66,7 +66,7 @@ export class User {
       throw new InactiveUserError();
     }
   }
-  update(name: string, lastname: string): void {
+  update(name?: string, lastname?: string): void {
     if (!this.is_active) {
       throw new UserInactiveError();
     }

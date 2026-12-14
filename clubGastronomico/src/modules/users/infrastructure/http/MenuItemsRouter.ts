@@ -209,7 +209,7 @@ MenuItemsRouter.get("/:id", authMiddleware, authorizeRoles("owner"), (req, res) 
  *       500:
  *         description: Error interno del servidor
  */
-MenuItemsRouter.get("/", authMiddleware, authorizeRoles("owner", "Employee"), (req, res) => menuItemsController.getAll(req, res));
+MenuItemsRouter.get("/", authMiddleware, authorizeRoles("owner", "employee"), (req, res) => menuItemsController.getAll(req, res));
 
 /**
  * @swagger

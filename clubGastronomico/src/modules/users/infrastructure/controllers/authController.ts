@@ -168,6 +168,7 @@ export class AuthController {
       res.status(500).json({ message: "Error interno del servidor" });
     }
   }
+
   async changePassword(req: Request, res: Response): Promise<void> {
     try {
       const id = req.user.id; // viene del middleware auth.middleware

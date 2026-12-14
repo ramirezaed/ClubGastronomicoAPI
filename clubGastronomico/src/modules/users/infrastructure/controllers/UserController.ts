@@ -53,10 +53,7 @@ export class UserController {
   async update(req: Request, res: Response): Promise<void> {
     const id = req.user.id as string;
     const { name, lastname } = req.body as IUpdateUserDTO;
-    if (!name || !lastname) {
-      res.status(400).json({ message: "Todos los datos son necesarios" });
-      return;
-    }
+
     try {
       const userActualizado = await this.updateUser.execute(id, {
         name,
