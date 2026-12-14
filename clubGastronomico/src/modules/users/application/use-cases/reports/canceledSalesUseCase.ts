@@ -1,5 +1,6 @@
 import { canceledSalesDTO } from "@/modules/users/application/dtos/reports/canceledSalesReportsDTO";
 import { CompanyNotFoundError } from "@/modules/users/domain/exceptions/Company/CompanyNotFoundError";
+import { ValidationPlanReportsError } from "@/modules/users/domain/exceptions/reports/ValidationPlanReportsError";
 import { ValidationReportsError } from "@/modules/users/domain/exceptions/reports/validationReportsError";
 import { ICompanyQueryRepository } from "@/modules/users/domain/repositories/company/ICompanyQueryrepository";
 import { IreportQueryRepository } from "@/modules/users/domain/repositories/reports/IreportsQueryRepository";
