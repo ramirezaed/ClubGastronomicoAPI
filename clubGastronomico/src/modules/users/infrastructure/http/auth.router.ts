@@ -29,7 +29,7 @@ const notifier = new n8nRegisterNotifier();
 //aca se define que hace
 const registerUserUseCase = new RegisterUserUseCase(userRepository, passwordHash, roleQueryRepository, notifier);
 const loginUseCase = new LoginUseCase(userRepository, passwordHash, tokenService);
-const refreshTokenService = new RefreshTokenUseCase(tokenService);
+const refreshTokenService = new RefreshTokenUseCase(tokenService, userRepository);
 const validateToken = new ValidateTokenUseCase(tokenService);
 const forgotPasswordUseCase = new ForgotPasswordUseCase(userRepository, tokenService, emailService);
 const resetPasswordUseCase = new ResetPasswordUseCase(userRepository, tokenService, passwordHash);

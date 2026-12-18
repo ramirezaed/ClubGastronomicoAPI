@@ -30,12 +30,13 @@ export class Company {
     this.phone = phone ?? this.phone;
   }
   softdelete(): void {
-    if (!this.deleted_at) {
+    if (this.deleted_at) {
       throw new CompanyNotFoundError();
     }
     this.deleted_at = new Date();
     this.is_active = false;
   }
+
   activate(): void {
     if (this.is_active) {
       throw new CompanyAlreadyActivateError();

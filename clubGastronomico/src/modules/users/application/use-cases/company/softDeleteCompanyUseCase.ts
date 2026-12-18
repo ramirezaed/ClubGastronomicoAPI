@@ -8,7 +8,7 @@ export class SoftDeleteCompanyUseCase {
     if (!company) {
       throw new CompanyNotFoundError();
     }
-    company.softdelete;
+    company.softdelete();
     await this.icompanyrepository.update(company); //eliminacion logica
   }
 }
