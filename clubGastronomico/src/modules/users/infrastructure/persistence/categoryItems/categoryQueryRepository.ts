@@ -9,13 +9,14 @@ export class CategoryQueryRepository implements IcategoryQueryRepository {
   private toDTO(doc: any): categoryResponseDTO {
     return {
       id: doc._id.toString(),
+      company_id: doc.company_id.toString(),
       name: doc.name,
       is_active: doc.is_active,
     };
   }
-  async findByName(name: string): Promise<categoryResponseDTO | null> {
+  async findByName(company_id: string, name: string): Promise<categoryResponseDTO | null> {
     try {
-      const doc = await CategoryModel.findOne({ name: name, deleted_at: null });
+      const doc = await CategoryModel.findOne({ company_id, name, deleted_at: null });
       if (!doc) return null;
       return this.toDTO(doc);
     } catch (error) {
@@ -23,9 +24,12 @@ export class CategoryQueryRepository implements IcategoryQueryRepository {
       throw new Error("error al buscar categoria por nombre");
     }
   }
-  async findById(id: string): Promise<categoryResponseDTO | null> {
+  async findById(id: string, company_id?: string): Promise<categoryResponseDTO | null> {
     try {
-      const doc = await CategoryModel.findOne({ _id: id, deleted_at: null });
+      const query: QueryFilter<IcategoryDocument> = { _id: id, deleted_at: null };
+      if (company_id) query.company_id = company_id;
+
+      const doc = await CategoryModel.findOne(query);
       if (!doc) return null;
       return this.toDTO(doc);
     } catch (error) {
@@ -33,14 +37,13 @@ export class CategoryQueryRepository implements IcategoryQueryRepository {
       throw new Error("error al buscar categoria por id");
     }
   }
-
   async getAll(
     company_id: string,
     filter?: { is_active?: boolean; name: string },
     pagination?: IPaginationDTO,
   ): Promise<IPaginatedResponseDTO<categoryResponseDTO>> {
     try {
-      const query: QueryFilter<IcategoryDocument> = { deleted_at: null };
+      const query: QueryFilter<IcategoryDocument> = { company_id, deleted_at: null };
       //si no es indefinido el filtro es is_active
       if (filter?.is_active !== undefined) query.is_active = filter.is_active;
       //si no es indefinido el filtro es name

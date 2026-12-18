@@ -1,22 +1,22 @@
 import { categoryAlreadyActiveError } from "@/modules/users/domain/exceptions/category/categoryAlreadyActive";
 import { categoryAlreadyInactiveError } from "@/modules/users/domain/exceptions/category/categoryAlreadyInactive";
-
 import { categoryNotFound } from "@/modules/users/domain/exceptions/category/categoryNotFound";
 import { RegisterCategoryError } from "@/modules/users/domain/exceptions/category/registerCategoryError";
 
 export class Category {
   constructor(
     public readonly id: string,
+    public company_id: string,
     public name: string,
     public is_active: boolean,
     public deleted_at: Date | null,
   ) {}
 
-  static create(name: string): Category {
+  static create(company_id: string, name: string): Category {
     if (!name) {
       throw new RegisterCategoryError();
     }
-    return new Category("", name, true, null); // is_active true por default, deleted_at null por defecto
+    return new Category("", company_id, name, true, null); // is_active true por default, deleted_at null por defecto
   }
 
   activate(): void {

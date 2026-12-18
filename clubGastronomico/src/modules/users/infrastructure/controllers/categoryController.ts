@@ -23,7 +23,8 @@ export class CategoryController {
   async register(req: Request, res: Response): Promise<void> {
     try {
       const { name } = req.body;
-      const category = await this.registerCategory.execute(name);
+      const company = req.user.company_id as string;
+      const category = await this.registerCategory.execute(company, name);
       res.status(201).json(category);
     } catch (error) {
       if (error instanceof categoryDuplicateNameError) {
@@ -42,7 +43,8 @@ export class CategoryController {
   async activate(req: Request, res: Response): Promise<void> {
     try {
       const id = req.params.id as string;
-      const category = await this.activateCategory.execute(id);
+      const company_id = req.user.company_id as string;
+      const category = await this.activateCategory.execute(id, company_id);
       res.status(200).json(category);
       return;
     } catch (error) {
@@ -62,7 +64,8 @@ export class CategoryController {
   async deactivate(req: Request, res: Response): Promise<void> {
     try {
       const id = req.params.id as string;
-      const category = await this.deactivateCategory.execute(id);
+      const company_id = req.user.company_id as string;
+      const category = await this.deactivateCategory.execute(id, company_id);
       res.status(200).json(category);
       return;
     } catch (error) {
@@ -82,7 +85,8 @@ export class CategoryController {
   async softdelete(req: Request, res: Response): Promise<void> {
     try {
       const id = req.params.id as string;
-      await this.softDeleteCategory.execute(id);
+      const company_id = req.user.company_id as string;
+      await this.softDeleteCategory.execute(id, company_id);
       res.status(200).json({ message: "categoria eliminada exitosamente" });
     } catch (error) {
       if (error instanceof categoryNotFound) {
@@ -96,7 +100,8 @@ export class CategoryController {
   async findById(req: Request, res: Response): Promise<void> {
     try {
       const id = req.params.id as string;
-      const category = await this.findByIdCategory.execute(id);
+      const company_id = req.user.company_id as string;
+      const category = await this.findByIdCategory.execute(id, company_id);
       res.status(200).json(category);
       return;
     } catch (error) {
@@ -117,6 +122,12 @@ export class CategoryController {
       let is_active: boolean | undefined;
       let name: string | undefined;
       // parse boolean
+      if (req.query.is_active === "true") is_active = true;
+      else if (req.query.is_active === "false") is_active = false;
+      // parse nombre
+      if (typeof req.query.name === "string" && req.query.name.trim()) {
+        name = req.query.name.trim();
+      }
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 10;
 

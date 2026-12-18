@@ -9,16 +9,17 @@ export class RegisterCategoryUseCase {
     private readonly icategoryRepository: IcategoryRepository,
     private readonly icategoryQueryReository: IcategoryQueryRepository,
   ) {}
-  async execute(name: string): Promise<categoryResponseDTO> {
+  async execute(company_id: string, name: string): Promise<categoryResponseDTO> {
     //verifica que no exista una categoria con el mismo nombre
-    const verify = await this.icategoryQueryReository.findByName(name);
+    const verify = await this.icategoryQueryReository.findByName(company_id, name);
     if (verify) {
       throw new categoryDuplicateNameError();
     }
-    const category = Category.create(name);
+    const category = Category.create(company_id, name);
     const saved = await this.icategoryRepository.save(category);
     return {
       id: saved.id,
+      company_id: company_id,
       name: saved.name,
       is_active: saved.is_active,
     };

@@ -4,8 +4,8 @@ import { IcategoryRepository } from "@/modules/users/domain/repositories/Categor
 
 export class activateCategoryUseCase {
   constructor(private readonly icategoryRepository: IcategoryRepository) {}
-  async execute(id: string): Promise<categoryUpdateResponseDTO> {
-    const category = await this.icategoryRepository.findById(id);
+  async execute(id: string, company_id: string): Promise<categoryUpdateResponseDTO> {
+    const category = await this.icategoryRepository.findById(id, company_id);
     if (!category) {
       throw new categoryNotFound();
     }
