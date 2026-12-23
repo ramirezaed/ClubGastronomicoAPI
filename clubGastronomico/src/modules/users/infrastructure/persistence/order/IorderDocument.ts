@@ -2,9 +2,10 @@ import { Document, Types } from "mongoose";
 import { Order } from "@/modules/users/domain/entities/Order";
 import { IorderCancellationDocument } from "@/modules/users/infrastructure/persistence/orderCancellation/orderCancellationDocument";
 
-export interface IorderDocument extends Omit<Order, "id" | "company_id" | "branch_id">, Document {
+export interface IorderDocument extends Omit<Order, "id" | "company_id" | "branch_id" | "employee_id">, Document {
   company_id: Types.ObjectId;
   branch_id: Types.ObjectId;
+  employee_id?: Types.ObjectId | null;
 }
 
 export interface IPopulatedOrder {

@@ -40,9 +40,15 @@ export class Order {
     public deleted_at: Date | null,
     public created_at: Date,
     public updated_at?: Date,
+    public employee_id: string | null = null,
   ) {}
 
-  static create(company_id: string, customer: Customer, orderItems: OrderItem[]): Order {
+  static create(
+    company_id: string,
+    customer: Customer,
+    orderItems: OrderItem[],
+    employee_id?: string | null,
+  ): Order {
     //verifca el id de la compañia
     if (!company_id) {
       throw new CompanyNotFoundError();
@@ -69,7 +75,19 @@ export class Order {
     //.reduce convierte un arreglo entero en unico valor
     // 0 al final indica el inicio del total y el acumulador
     const total_amount = orderItems.reduce((total, item) => total + item.quantity * item.unit_price, 0);
-    return new Order("", company_id, "Pendiente", 0, customer, orderItems, total_amount, null, new Date(), new Date());
+    return new Order(
+      "",
+      company_id,
+      "Pendiente",
+      0,
+      customer,
+      orderItems,
+      total_amount,
+      null,
+      new Date(),
+      new Date(),
+      employee_id ?? null,
+    );
   }
 
   changeStatus(status: OrderStatus): void {

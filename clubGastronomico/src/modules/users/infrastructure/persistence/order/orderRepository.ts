@@ -31,6 +31,7 @@ export class OrderRepository implements IorderRepository {
       doc.deleted_at,
       doc.created_at,
       doc.updated_at,
+      doc.employee_id?.toString() ?? null,
     );
   }
   private async getNextOrderNumber(company_id: string): Promise<number> {
@@ -60,6 +61,7 @@ export class OrderRepository implements IorderRepository {
       const numberOrder = await this.getNextOrderNumber(order.company_id);
       const doc = new OrderModel({
         company_id: order.company_id,
+        employee_id: order.employee_id,
         status: order.status,
         order_number: numberOrder,
         customer: {

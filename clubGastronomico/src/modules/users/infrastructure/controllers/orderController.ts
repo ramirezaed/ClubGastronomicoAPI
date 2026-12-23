@@ -24,7 +24,7 @@ export class OrderController {
       const company_id = req.user.company_id as string;
       const data = req.body;
 
-      const order = await this.registerOrder.execute(company_id, data);
+      const order = await this.registerOrder.execute(company_id, data, req.user.id);
       res.status(201).json(order);
       return;
     } catch (error) {
