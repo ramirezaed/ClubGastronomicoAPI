@@ -16,6 +16,8 @@ import MenuItemsRouter from "@/modules/users/infrastructure/http/MenuItemsRouter
 import orderRouter from "@/modules/users/infrastructure/http/orderRouter";
 import orderCancellationRouter from "@/modules/users/infrastructure/http/orderCancellationRouter";
 import reportsRouter from "@/modules/users/infrastructure/http/reportRouter";
+import cashClosureRouter from "@/modules/users/infrastructure/http/cashClosureRouter";
+import planRequestRouter from "@/modules/users/infrastructure/http/planRequestRouter";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -41,6 +43,8 @@ app.use("/api/menu-items", MenuItemsRouter);
 app.use("/api/orders", orderRouter);
 app.use("/api/ordersLog", orderCancellationRouter);
 app.use("/api/reports", reportsRouter);
+app.use("/api/cash-closures", cashClosureRouter);
+app.use("/api/plan-requests", planRequestRouter);
 const startServer = async () => {
   try {
     await connectDB();

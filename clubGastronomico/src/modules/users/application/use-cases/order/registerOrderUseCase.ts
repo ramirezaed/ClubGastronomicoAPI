@@ -16,7 +16,7 @@ export class registerOrderUseCase {
     private readonly imenuItemRepository: IMenuRepository,
   ) {}
 
-  async execute(company_id: string, dto: registerOrderDTO): Promise<ResponseOrderDTO> {
+  async execute(company_id: string, dto: registerOrderDTO, employee_id?: string | null): Promise<ResponseOrderDTO> {
     const orderItems = [];
     const company = await this.ICompanyRepository.findById(company_id);
     //verifica que la compania exista y si existe que este activa
@@ -48,7 +48,7 @@ export class registerOrderUseCase {
     }
 
     // genera la orden con validaciones de negocio
-    const order = Order.create(company_id, dto.customer, orderItems);
+    const order = Order.create(company_id, dto.customer, orderItems, employee_id);
 
     //registra en la bd
     const saved = await this.iregisterOrder.save(order);
