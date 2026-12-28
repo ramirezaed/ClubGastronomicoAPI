@@ -26,10 +26,28 @@ export class cashClosureRepository implements ICashClosureRepository {
   }
 
   private toDTO(doc: ICashClosureDocument): CashClosureResponseDTO {
+    const employeeRef = doc.employee_id as unknown as {
+      _id?: mongoose.Types.ObjectId;
+      name?: string;
+      lastname?: string;
+      email?: string;
+    } | null;
+
+    const employee =
+      employeeRef && employeeRef.name
+        ? {
+            id: (employeeRef._id ?? doc.employee_id).toString(),
+            name: employeeRef.name,
+            lastname: employeeRef.lastname ?? "",
+            email: employeeRef.email ?? "",
+          }
+        : null;
+
     return {
       id: doc._id.toString(),
       company_id: doc.company_id.toString(),
-      employee_id: doc.employee_id.toString(),
+      employee_id: (employeeRef?._id ?? doc.employee_id).toString(),
+      employee,
       expected_amount: doc.expected_amount,
       declared_amount: doc.declared_amount,
       difference: doc.difference,
@@ -73,10 +91,14 @@ export class cashClosureRepository implements ICashClosureRepository {
         {
           $match: {
             company_id: new mongoose.Types.ObjectId(company_id),
-            employee_id: new mongoose.Types.ObjectId(employee_id),
             status: OrderStatus.COMPLETED,
             deleted_at: null,
             created_at: { $gt: start, $lte: end },
+            // Incluye los pedidos del empleado y los pedidos sin empleado asignado (bot)
+            $or: [
+              { employee_id: new mongoose.Types.ObjectId(employee_id) },
+              { employee_id: null },
+            ],
           },
         },
         {
@@ -112,7 +134,12 @@ export class cashClosureRepository implements ICashClosureRepository {
       const skip = (page - 1) * limit;
 
       const [docs, total] = await Promise.all([
-        CashClosureModel.find(query).sort({ created_at: -1 }).skip(skip).limit(limit).lean(),
+        CashClosureModel.find(query)
+          .sort({ created_at: -1 })
+          .skip(skip)
+          .limit(limit)
+          .populate("employee_id", "name lastname email")
+          .lean(),
         CashClosureModel.countDocuments(query),
       ]);
 
