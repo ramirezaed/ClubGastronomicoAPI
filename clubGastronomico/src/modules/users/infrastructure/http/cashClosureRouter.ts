@@ -58,6 +58,18 @@ const cashClosureController = new CashClosureController(
  *         employee_id:
  *           type: string
  *           example: "685c1d2f9a4f4c0012ab1111"
+ *         employee:
+ *           type: object
+ *           nullable: true
+ *           properties:
+ *             id:
+ *               type: string
+ *             name:
+ *               type: string
+ *             lastname:
+ *               type: string
+ *             email:
+ *               type: string
  *         expected_amount:
  *           type: number
  *           example: 125000

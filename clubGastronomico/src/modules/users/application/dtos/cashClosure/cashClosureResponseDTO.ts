@@ -1,7 +1,15 @@
+export interface CashClosureEmployeeDTO {
+  id: string;
+  name: string;
+  lastname: string;
+  email: string;
+}
+
 export interface CashClosureResponseDTO {
   id: string;
   company_id: string;
   employee_id: string;
+  employee?: CashClosureEmployeeDTO | null;
   expected_amount: number;
   declared_amount: number;
   difference: number;
