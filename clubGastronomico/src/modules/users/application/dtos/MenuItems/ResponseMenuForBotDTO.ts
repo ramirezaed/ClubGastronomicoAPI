@@ -5,6 +5,7 @@ export interface ResponseMenuForBotDTO {
   };
   name: string;
   description: string;
+  stock: string;
   price: number;
   image_url: string | null;
 }

@@ -30,6 +30,7 @@ export class MenuItemsQueryRepository implements IMenuQueryRepository {
         name: doc.category_id.name,
       },
       name: doc.name,
+      stock: doc.stock,
       description: doc.description,
       price: doc.price,
       image_url: doc.image_url,
